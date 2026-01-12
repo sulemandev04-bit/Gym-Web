@@ -38,6 +38,18 @@
         </div>
     </nav>
 
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-black z-40 flex flex-col items-center justify-center space-y-8 text-2xl font-bold uppercase italic transition-all duration-300">
+        <button id="close-btn" class="absolute top-5 right-5 text-white">
+            <i class="fa-solid fa-xmark text-3xl"></i>
+        </button>
+        <a href="index.html" class="hover:text-orange-500 transition">Home</a>
+        <a href="aboutus.html" class="hover:text-orange-500 transition">About Us</a>
+        <a href="contactus.html" class="hover:text-orange-500 transition">Contact Us</a>
+        <a href="login.html" class="bg-orange-500 text-black px-8 py-3 rounded-full">Join Now</a>
+    </div>
+
+    
+
     <header class="hero-bg h-screen flex items-center justify-center text-center px-4">
         <div class="max-w-3xl">
             <h1 class="text-5xl md:text-8xl font-black uppercase italic mb-4">Push Your <span class="text-orange-500">Limits</span></h1>
@@ -89,6 +101,32 @@
         <span id="popupText"></span>
     </div>
 
-    <script type="module"></script>
+    <script type="module">
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Open Menu
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+        });
+
+        // Close Menu
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        });
+
+        // Close menu if a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            });
+        });
+    </script>
 </body>
 </html>

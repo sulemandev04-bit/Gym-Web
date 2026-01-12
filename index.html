@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-sans">
+
+    <nav class="fixed w-full z-50 bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="text-2xl font-black tracking-tighter text-orange-500">M<sup>2</sup>J<span class="text-white ml-1">FITNESS</span></div>
+                
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="index.html" class="hover:text-orange-500 transition">Home</a>
+                    <a href="aboutus.html" class="hover:text-orange-500 transition">AboutUs</a>
+                    <a href="contactus.html" class="hover:text-orange-500 transition">ContactUs</a>
+                    <a href="login.html" class="bg-orange-500 px-5 py-2 rounded-full hover:bg-orange-600 transition">Join Now</a>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-bg h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-3xl">
+            <h1 class="text-5xl md:text-8xl font-black uppercase italic mb-4">Push Your <span class="text-orange-500">Limits</span></h1>
+            <p class="text-gray-300 text-lg md:text-xl mb-8">The ultimate fitness destination. Expert trainers, world-class equipment, and a community that never quits.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button class="bg-orange-500 text-black font-bold py-4 px-10 rounded-sm hover:bg-white transition duration-300 uppercase">Start Free Trial</button>
+                <button class="border-2 border-white font-bold py-4 px-10 rounded-sm hover:bg-white hover:text-black transition duration-300 uppercase">View Programs</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 bg-orange-500 text-black mx-1">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold">500+</div>
+                <div class="font-medium uppercase">Members</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold">20+</div>
+                <div class="font-medium uppercase">Trainers</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold">15+</div>
+                <div class="font-medium uppercase">Programs</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold">24/7</div>
+                <div class="font-medium uppercase">Access</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="messages" class="py-20 bg-zinc-900">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 uppercase italic">Member <span class="text-orange-500">Shoutouts</span></h2>
+            
+            <form id="msgForm" class="mb-10 bg-zinc-800 p-6 rounded-lg border border-white/5">
+                <textarea id="userMsg" placeholder="Share your motivation..." class="w-full bg-zinc-900 border border-zinc-700 rounded p-3 focus:outline-none focus:border-orange-500 text-white" rows="3" required></textarea>
+                <button type="submit" class="mt-4 bg-orange-500 text-black px-6 py-2 font-bold rounded hover:bg-orange-400 transition">Post Message</button>
+            </form>
+
+            <div id="messagesContainer" class="space-y-4">
+                <p class="text-gray-500 text-center">Loading community wall...</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="popup" class="hidden fixed bottom-5 right-5 bg-green-600 text-white px-6 py-3 rounded-lg shadow-2xl z-50">
+        <span id="popupText"></span>
+    </div>
+
+    <script type="module"></script>
+</body>
+</html>

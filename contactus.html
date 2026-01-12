@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-black text-white font-sans overflow-x-hidden">
+
+    <section class="relative py-20 bg-zinc-900 border-b border-orange-500/20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter">Get In <span class="text-orange-500">Touch</span></h1>
+            <p class="text-gray-400 mt-4 max-w-xl mx-auto">Have questions about our plans or want a free tour? Our team is ready to help you start your transformation.</p>
+        </div>
+    </section>
+
+    <section class="py-16 max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            
+            <div class="space-y-6">
+                <div class="bg-zinc-900 p-8 rounded-2xl border border-white/5 hover:border-orange-500/50 transition duration-300">
+                    <div class="bg-orange-500 w-12 h-12 rounded-full flex items-center justify-center text-black text-xl mb-4">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Our Location</h3>
+                    <p class="text-gray-400">123 Fitness Avenue, Muscle District,<br>Mumbai, Maharashtra 400001</p>
+                </div>
+
+                <div class="bg-zinc-900 p-8 rounded-2xl border border-white/5 hover:border-orange-500/50 transition duration-300">
+                    <div class="bg-orange-500 w-12 h-12 rounded-full flex items-center justify-center text-black text-xl mb-4">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Call Us</h3>
+                    <p class="text-gray-400">+91 98765 43210</p>
+                    <p class="text-gray-400">+91 22 1234 5678</p>
+                </div>
+
+                <div class="bg-zinc-900 p-8 rounded-2xl border border-white/5 hover:border-orange-500/50 transition duration-300">
+                    <div class="bg-orange-500 w-12 h-12 rounded-full flex items-center justify-center text-black text-xl mb-4">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Email Us</h3>
+                    <p class="text-gray-400">support@irontemple.com</p>
+                    <p class="text-gray-400">careers@irontemple.com</p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-zinc-900 p-8 md:p-12 rounded-2xl border border-white/5 shadow-2xl">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Your Name</label>
+                            <input type="text" id="contactName" required
+                                class="w-full bg-black border border-zinc-700 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500 transition"
+                                placeholder="Enter your name">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Email Address</label>
+                            <input type="email" id="contactEmail" required
+                                class="w-full bg-black border border-zinc-700 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500 transition"
+                                placeholder="name@email.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Subject</label>
+                        <select id="contactSubject" class="w-full bg-black border border-zinc-700 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500 transition">
+                            <option>Membership Inquiry</option>
+                            <option>Personal Training</option>
+                            <option>Feedback</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Message</label>
+                        <textarea id="contactMessage" rows="5" required
+                            class="w-full bg-black border border-zinc-700 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500 transition"
+                            placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" 
+                        class="w-full bg-orange-500 hover:bg-orange-600 text-black font-black py-4 rounded-lg transition duration-300 uppercase tracking-widest shadow-lg shadow-orange-500/20">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="h-[400px] w-full filter grayscale invert opacity-70 mt-10">
+        <iframe class="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.70684029356!2d72.8813299752054!3d19.076622782128084!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c88e4c3315fd%3A0xbf2f11d93dc21254!2sGood%20Luck%20Dairy%20%7C%20Pure%20milk%20and%20milk%20products!5e0!3m2!1sen!2sin!4v1768197437139!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <footer class="py-10 bg-black text-center border-t border-white/5">
+        <p class="text-gray-500 text-sm">© 2026 IRON TEMPLE. All Rights Reserved.</p>
+    </footer>
+
+    <script type="module">
+        import { db } from './firebase-config.js';
+        import { ref, push, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+
+            try {
+                const contactRef = ref(db, 'inquiries'); // 'messages' ki jagah 'inquiries' folder
+                const newInquiryRef = push(contactRef);
+
+                await set(newInquiryRef, {
+                    senderName: name,
+                    senderEmail: email,
+                    subject: subject,
+                    message: message,
+                    timestamp: new Date().toLocaleString(),
+                    status: "unread"
+                });
+
+                alert("Thank you! Our trainers will contact you shortly.");
+                contactForm.reset();
+
+            } catch (error) {
+                console.error(error);
+                alert("Something went wrong. Please try again later.");
+            }
+        });
+    </script>
+</body>
+</html>

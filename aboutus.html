@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .about-hero {
+            background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-sans">
+
+    <section class="about-hero h-[60vh] flex items-center px-6">
+        <div class="max-w-7xl mx-auto w-full">
+            <h1 class="text-6xl md:text-8xl font-black italic uppercase tracking-tighter">Our <span class="text-orange-500">Legacy</span></h1>
+            <p class="text-xl text-gray-300 mt-4 max-w-2xl">Founded in 2010, IRON TEMPLE was built on the belief that fitness is not a destination, but a lifelong journey of self-mastery.</p>
+        </div>
+    </section>
+
+    <section class="py-20 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+        <div>
+            <h2 class="text-3xl font-bold uppercase italic mb-6 border-l-4 border-orange-500 pl-4">Why We Exist</h2>
+            <p class="text-gray-400 leading-relaxed mb-6 text-lg">
+                IRON TEMPLE is more than just a place to lift weights. It’s a community of dedicated individuals pushing each other to achieve greatness. We provide the tools, the atmosphere, and the expertise; you provide the sweat.
+            </p>
+            <div class="space-y-4">
+                <div class="flex items-center space-x-4">
+                    <i class="fa-solid fa-check text-orange-500"></i>
+                    <span>Elite Strength Equipment</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <i class="fa-solid fa-check text-orange-500"></i>
+                    <span>Certified Olympic Trainers</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <i class="fa-solid fa-check text-orange-500"></i>
+                    <span>24/7 Access for Members</span>
+                </div>
+            </div>
+        </div>
+        <div class="relative">
+            <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1887&auto=format&fit=crop" 
+                 class="rounded-2xl border-2 border-orange-500/30 shadow-2xl shadow-orange-500/10" alt="Gym Motivation">
+        </div>
+    </section>
+
+    <section class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black uppercase italic">Meet The <span class="text-orange-500">Elites</span></h2>
+                <p class="text-gray-500 mt-2">The best coaches in the industry, here to guide you.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-xl">
+                    <img src="https://i0.wp.com/www.muscleandfitness.com/wp-content/uploads/2016/02/fred-smalls-one-arm-overhead-press.jpg?quality=86&strip=all" class="w-full h-[450px] object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-2xl font-bold uppercase">Alex Rivera</h3>
+                        <p class="text-orange-500 font-bold italic">Head Strength Coach</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-xl">
+                    <img src="https://media.istockphoto.com/id/2027278927/photo/young-athletic-woman-exercising-with-barbell-during-sports-training-in-a-gym.jpg?s=612x612&w=0&k=20&c=ifFL7Mqc8NwTj25PAx4ONy1OOQZvc1S_kVOofsbLgFw=" class="w-full h-[450px] object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-2xl font-bold uppercase">Sarah Jenkins</h3>
+                        <p class="text-orange-500 font-bold italic">Crossfit Specialist</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-xl">
+                    <img src="https://img.freepik.com/free-photo/powerful-stylish-bodybuilder-with-tattoo-his-arm-posing-with-dumbbells-studio-isolated-dark-background_613910-4783.jpg?semt=ais_hybrid&w=740&q=80" class="w-full h-[450px] object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-2xl font-bold uppercase">Mark Titan</h3>
+                        <p class="text-orange-500 font-bold italic">Bodybuilding Pro</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 text-center">
+        <div class="max-w-4xl mx-auto px-6 bg-orange-500 p-12 rounded-3xl text-black">
+            <h2 class="text-4xl font-black uppercase italic mb-6">Ready to write your story?</h2>
+            <p class="text-xl font-medium mb-8">Join the community today and get 20% off your first 3 months.</p>
+            <a href="signup.html" class="bg-black text-white px-10 py-4 rounded-full font-bold uppercase hover:bg-zinc-800 transition">Get Started Now</a>
+        </div>
+    </section>
+
+    <footer class="py-10 border-t border-white/5 text-center text-zinc-600">
+        <p>© 2026 IRON TEMPLE. Built for the Strong.</p>
+    </footer>
+
+</body>
+</html>

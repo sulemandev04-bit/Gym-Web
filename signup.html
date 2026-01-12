@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-black text-white min-h-screen flex items-center justify-center py-10 px-4">
+
+    <div class="w-full max-w-2xl bg-zinc-900 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+        <div class="p-8 md:p-12">
+            <div class="text-center mb-10">
+                <h1 class="text-3xl font-black tracking-tighter text-orange-500">IRON<span class="text-white">TEMPLE</span></h1>
+                <p class="text-gray-400 mt-2 text-lg italic decoration-orange-500">Create your warrior profile</p>
+            </div>
+
+            <form id="registerForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Full Name</label>
+                    <input type="text" id="regName" required
+                        class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500 transition shadow-inner"
+                        placeholder="John Doe">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Email Address</label>
+                    <input type="email" id="regEmail" required
+                        class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500 transition"
+                        placeholder="john@example.com">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Date of Birth</label>
+                    <input type="date" id="regDOB" required
+                        class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500 transition text-gray-400">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Create Password</label>
+                    <input type="password" id="regPassword" required
+                        class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500 transition"
+                        placeholder="••••••••">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Address</label>
+                    <textarea id="regAddress" rows="2" required
+                        class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-3 px-4 focus:outline-none focus:border-orange-500 transition"
+                        placeholder="Street, City, State..."></textarea>
+                </div>
+
+                <div class="md:col-span-2 mt-4">
+                    <button type="submit" 
+                        class="w-full bg-orange-500 hover:bg-orange-600 text-black font-black py-4 rounded-lg transition duration-300 uppercase tracking-widest">
+                        Start My Journey
+                    </button>
+                </div>
+            </form>
+
+            <p class="mt-8 text-center text-sm text-gray-500">
+                Already a member? 
+                <a href="login.html" class="text-orange-500 font-bold hover:underline">Login Here</a>
+            </p>
+        </div>
+    </div>
+
+    <script type="module">
+
+        import { auth, db } from './firebase-config.js';
+        import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { ref, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const registerForm = document.getElementById('registerForm');
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Getting values
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const dob = document.getElementById('regDOB').value;
+            const address = document.getElementById('regAddress').value;
+
+            try {
+                // 1. Firebase Auth se user create karein
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // 2. Extra data Database (Realtime Database) mein store karein
+                await set(ref(db, 'users/' + user.uid), {
+                    fullName: name,
+                    email: email,
+                    dateOfBirth: dob,
+                    address: address,
+                    joinedDate: new Date().toLocaleDateString(),
+                    role: "member"
+                });
+
+                alert("Welcome to the Temple! Account created successfully.");
+                window.location.href = "index.html"; // Home page par bhej dein
+
+            } catch (error) {
+                console.error(error.message);
+                alert("Error: " + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

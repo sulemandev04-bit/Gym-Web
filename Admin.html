@@ -6,237 +6,210 @@
     <title>Admin Dashboard | Iron Temple</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: black; color: white; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 10px; }
+    </style>
 </head>
-<body class="bg-black text-white min-h-screen flex">
+<body class="min-h-screen">
 
-    <aside class="w-64 bg-zinc-900 border-r border-white/10 hidden md:flex flex-col">
-        <div class="p-6">
-            <h1 class="text-2xl font-black tracking-tighter text-orange-500">IRON<span class="text-white">ADMIN</span></h1>
-        </div>
-        <nav class="flex-1 px-4 space-y-2">
-            <a href="#" class="flex items-center space-x-3 bg-orange-500 text-black p-3 rounded-lg font-bold">
-                <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
-            </a>
-            <a href="#" class="flex items-center space-x-3 text-gray-400 hover:text-white p-3 transition">
-                <i class="fa-solid fa-users"></i> <span>Members</span>
-            </a>
-            <a href="#" class="flex items-center space-x-3 text-gray-400 hover:text-white p-3 transition">
-                <i class="fa-solid fa-envelope"></i> <span>Inquiries</span>
-            </a>
-        </nav>
-        <div class="p-4 border-t border-white/10">
-            <button id="logoutBtn" class="w-full text-left text-red-500 hover:bg-red-500/10 p-2 rounded transition">
-                <i class="fa-solid fa-right-from-bracket mr-2"></i> Logout
-            </button>
-        </div>
-    </aside>
+    <div class="md:hidden bg-zinc-900 p-4 border-b border-white/10 flex justify-between items-center sticky top-0 z-50">
+        <h1 class="text-xl font-black text-orange-500">IRON<span class="text-white">ADMIN</span></h1>
+        <button id="mobileMenuBtn" class="text-white text-2xl"><i class="fa-solid fa-bars"></i></button>
+    </div>
 
-    <main class="flex-1 overflow-y-auto">
-        <header class="bg-zinc-900/50 backdrop-blur-md p-6 border-b border-white/10 flex justify-between items-center">
-            <h2 class="text-xl font-bold uppercase tracking-widest">Overview</h2>
-            <div class="flex items-center space-x-4">
-                <span class="text-sm text-gray-400" id="adminEmail">admin@irontemple.com</span>
-                <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-black font-bold">A</div>
+    <div class="flex">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-zinc-900 border-r border-white/10 transform -translate-x-full transition-transform duration-300 md:translate-x-0 md:static md:flex flex-col h-screen">
+            <div class="p-6 flex justify-between items-center">
+                <h1 class="text-2xl font-black text-orange-500">IRON<span class="text-white">ADMIN</span></h1>
+                <button id="closeSidebar" class="md:hidden text-gray-400"><i class="fa-solid fa-xmark"></i></button>
             </div>
-        </header>
-
-        <div class="p-8 space-y-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-zinc-900 p-6 rounded-2xl border border-white/5">
-                    <p class="text-gray-400 text-sm">Total Members</p>
-                    <h3 class="text-4xl font-black mt-2" id="totalUsers">0</h3>
-                </div>
-                <div class="bg-zinc-900 p-6 rounded-2xl border border-white/5">
-                    <p class="text-gray-400 text-sm">Active Inquiries</p>
-                    <h3 class="text-4xl font-black mt-2 text-orange-500" id="totalInquiries">0</h3>
-                </div>
-                <div class="bg-zinc-900 p-6 rounded-2xl border border-white/5">
-                    <p class="text-gray-400 text-sm">Revenue (EST)</p>
-                    <h3 class="text-4xl font-black mt-2">$12,450</h3>
-                </div>
+            <nav class="flex-1 px-4 space-y-2">
+                <a href="#" class="flex items-center space-x-3 bg-orange-500 text-black p-3 rounded-lg font-bold">
+                    <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 text-gray-400 hover:text-white p-3 transition">
+                    <i class="fa-solid fa-users"></i> <span>Members</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-white/10">
+                <button id="logoutBtn" class="w-full text-left text-red-500 hover:bg-red-500/10 p-2 rounded transition">
+                    <i class="fa-solid fa-right-from-bracket mr-2"></i> Logout
+                </button>
             </div>
+        </aside>
 
-            <section class="bg-zinc-900 rounded-2xl border border-white/5 overflow-hidden">
-                <div class="p-6 border-b border-white/5 flex justify-between items-center">
-                    <h3 class="font-bold text-lg uppercase">Recent Members</h3>
-                    <i class="fa-solid fa-user-plus text-orange-500 cursor-pointer"></i>
+        <main class="flex-1 w-full overflow-x-hidden">
+            <header class="hidden md:flex bg-zinc-900/50 backdrop-blur-md p-6 border-b border-white/10 justify-between items-center">
+                <h2 class="text-xl font-bold uppercase tracking-widest">Overview</h2>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-400" id="adminEmail">admin@irontemple.com</span>
+                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-black font-bold">A</div>
                 </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="text-gray-500 text-xs uppercase tracking-wider bg-white/5">
-                                <th class="p-4">Name/Email</th>
-                                <th class="p-4">Role</th>
-                                <th class="p-4">Status</th>
-                                <th class="p-4">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="userTableBody" class="text-sm divide-y divide-white/5">
-                            </tbody>
-                    </table>
-                </div>
-            </section>
+            </header>
 
-            <section class="bg-zinc-900 rounded-2xl border border-white/5 overflow-hidden">
-                <div class="p-6 border-b border-white/5">
-                    <h3 class="font-bold text-lg uppercase">Contact Inquiries</h3>
+            <div class="p-4 md:p-8 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-zinc-900 p-6 rounded-2xl border border-white/5">
+                        <p class="text-gray-400 text-sm">Total Members</p>
+                        <h3 class="text-4xl font-black mt-2" id="totalUsers">0</h3>
+                    </div>
+                    <div class="bg-zinc-900 p-6 rounded-2xl border border-white/5">
+                        <p class="text-gray-400 text-sm">Active Inquiries</p>
+                        <h3 class="text-4xl font-black mt-2 text-orange-500" id="totalInquiries">0</h3>
+                    </div>
                 </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="text-gray-500 text-xs uppercase tracking-wider bg-white/5">
-                                <th class="p-4">Sender</th>
-                                <th class="p-4">Message</th>
-                                <th class="p-4">Date</th>
-                            </tr>
-                        </thead>
-                        <tbody id="inquiryTableBody" class="text-sm divide-y divide-white/5">
-                            </tbody>
-                    </table>
-                </div>
-            </section>
-        </div>
-    </main>
-    <div id="updateModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50">
-        <div class="bg-zinc-900 border border-white/10 p-8 rounded-2xl w-full max-w-md">
+
+                <section class="bg-zinc-900 rounded-2xl border border-white/5 overflow-hidden">
+                    <div class="p-6 border-b border-white/5 flex justify-between items-center">
+                        <h3 class="font-bold text-lg uppercase">Recent Members</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-white/5 text-gray-500 text-xs uppercase">
+                                <tr>
+                                    <th class="p-4">Name/Email</th>
+                                    <th class="p-4">Role</th>
+                                    <th class="p-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody" class="text-sm divide-y divide-white/5"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="bg-zinc-900 rounded-2xl border border-white/5 overflow-hidden">
+                    <div class="p-6 border-b border-white/5">
+                        <h3 class="font-bold text-lg uppercase text-orange-500">Contact Inquiries</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-white/5 text-gray-500 text-xs uppercase">
+                                <tr>
+                                    <th class="p-4">Sender</th>
+                                    <th class="p-4">Message</th>
+                                    <th class="p-4">Date</th>
+                                    <th class="p-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inquiryTableBody" class="text-sm divide-y divide-white/5"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="updateModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
+        <div class="bg-zinc-900 border border-white/10 p-6 rounded-2xl w-full max-w-md">
             <h3 class="text-xl font-bold mb-4 uppercase text-orange-500">Update Member</h3>
             <input type="hidden" id="editUserId">
             <div class="space-y-4">
-                <div>
-                    <label class="text-xs text-gray-400 uppercase">Full Name</label>
-                    <input type="text" id="editUserName" class="w-full bg-black border border-white/10 p-3 rounded mt-1 focus:border-orange-500 outline-none">
-                </div>
-                <div>
-                    <label class="text-xs text-gray-400 uppercase">Email Address</label>
-                    <input type="email" id="editUserEmail" class="w-full bg-black border border-white/10 p-3 rounded mt-1 focus:border-orange-500 outline-none">
-                </div>
+                <input type="text" id="editUserName" placeholder="Full Name" class="w-full bg-black border border-white/10 p-3 rounded focus:border-orange-500 outline-none">
+                <input type="email" id="editUserEmail" placeholder="Email" class="w-full bg-black border border-white/10 p-3 rounded focus:border-orange-500 outline-none">
             </div>
             <div class="flex space-x-3 mt-6">
-                <button onclick="closeModal()" class="flex-1 px-4 py-2 bg-zinc-800 rounded font-bold hover:bg-zinc-700 transition">CANCEL</button>
-                <button onclick="saveUserUpdate()" class="flex-1 px-4 py-2 bg-orange-500 text-black rounded font-bold hover:bg-orange-600 transition">SAVE CHANGES</button>
+                <button onclick="closeModal()" class="flex-1 py-2 bg-zinc-800 rounded font-bold hover:bg-zinc-700 transition">CANCEL</button>
+                <button onclick="saveUserUpdate()" class="flex-1 py-2 bg-orange-500 text-black rounded font-bold hover:bg-orange-600 transition">SAVE</button>
             </div>
         </div>
     </div>
 
     <script type="module">
-        import { auth, db } from './firebase-config.js';
-        import { ref, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { auth, db, remove, update } from './firebase-config.js';
+        import { ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
         import { signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-        // --- GLOBAL ACTIONS ---
+        // --- UI LOGIC (Mobile Menu) ---
+        const sidebar = document.getElementById('sidebar');
+        document.getElementById('mobileMenuBtn').onclick = () => sidebar.classList.remove('-translate-x-full');
+        document.getElementById('closeSidebar').onclick = () => sidebar.classList.add('-translate-x-full');
 
-        // Open Modal and Fill Data
-        window.openUpdateModal = (userId, currentEmail, currentName) => {
-            document.getElementById('editUserId').value = userId;
-            document.getElementById('editUserEmail').value = currentEmail || '';
-            document.getElementById('editUserName').value = currentName || '';
+        // --- MEMBER ACTIONS ---
+        window.deleteUser = (id) => {
+            if(confirm("Delete this member?")) remove(ref(db, `users/${id}`));
+        };
+
+        window.openUpdateModal = (id, email, name) => {
+            document.getElementById('editUserId').value = id;
+            document.getElementById('editUserEmail').value = email;
+            document.getElementById('editUserName').value = name || '';
             document.getElementById('updateModal').classList.remove('hidden');
         };
 
-        // Close Modal
-        window.closeModal = () => {
-            document.getElementById('updateModal').classList.add('hidden');
-        };
+        window.closeModal = () => document.getElementById('updateModal').classList.add('hidden');
 
-        // Save Data to Firebase
         window.saveUserUpdate = () => {
-            const userId = document.getElementById('editUserId').value;
-            const newEmail = document.getElementById('editUserEmail').value;
-            const newName = document.getElementById('editUserName').value;
-
-            const userRef = ref(db, `users/${userId}`);
-            update(userRef, {
-                email: newEmail,
-                fullName: newName
-            }).then(() => {
-                alert("Member updated successfully!");
-                closeModal();
-            }).catch(err => alert("Error: " + err.message));
+            const id = document.getElementById('editUserId').value;
+            update(ref(db, `users/${id}`), {
+                fullName: document.getElementById('editUserName').value,
+                email: document.getElementById('editUserEmail').value
+            }).then(() => { closeModal(); alert("Updated Successfully!"); });
         };
 
-        // Delete User
-        window.deleteUser = (userId) => {
-            if (confirm("Permanently remove this member from the database?")) {
-                const userRef = ref(db, `users/${userId}`);
-                remove(userRef).catch(err => alert("Error: " + err.message));
-            }
+        // --- INQUIRY ACTIONS ---
+        window.deleteInquiry = (id) => {
+            if(confirm("Delete this inquiry?")) remove(ref(db, `inquiries/${id}`));
         };
 
-        // --- DATA LISTENERS ---
-
-        // Fetch Users
-        const usersRef = ref(db, 'users');
-        onValue(usersRef, (snapshot) => {
+        // --- FETCH DATA ---
+        onValue(ref(db, 'users'), (snapshot) => {
             const data = snapshot.val();
             const tableBody = document.getElementById('userTableBody');
-            const totalUsersSpan = document.getElementById('totalUsers');
             tableBody.innerHTML = "";
-            
             if (data) {
-                let count = 0;
+                document.getElementById('totalUsers').innerText = Object.keys(data).length;
                 Object.keys(data).forEach(key => {
                     const user = data[key];
-                    count++;
                     tableBody.innerHTML += `
-                        <tr class="hover:bg-white/5 transition border-b border-white/5">
+                        <tr class="hover:bg-white/5 transition">
                             <td class="p-4">
-                                <div class="font-bold">${user.fullName || 'No Name'}</div>
-                                <div class="text-xs text-gray-500">${user.email || 'N/A'}</div>
+                                <span class="font-bold text-orange-500">${user.fullName || 'No Name'}</span><br>
+                                <span class="text-xs text-gray-500">${user.email}</span>
                             </td>
-                            <td class="p-4">
-                                <span class="px-2 py-1 bg-zinc-800 rounded text-xs text-orange-500 uppercase font-bold">
-                                    ${user.role || 'user'}
-                                </span>
+                            <td class="p-4"><span class="text-xs uppercase font-bold text-gray-400">${user.role || 'user'}</span></td>
+                            <td class="p-4 space-x-3">
+                                <button onclick="openUpdateModal('${key}', '${user.email}', '${user.fullName}')" class="text-blue-400"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteUser('${key}')" class="text-red-500"><i class="fa-solid fa-trash"></i></button>
                             </td>
-                            <td class="p-4"><span class="w-2 h-2 rounded-full bg-green-500 inline-block mr-2"></span> Active</td>
-                            <td class="p-4 space-x-4">
-                                <button onclick="openUpdateModal('${key}', '${user.email}', '${user.name || ''}')" class="text-orange-500 hover:text-white transition">
-                                    <i class="fa-solid fa-pen-to-square"></i> Edit
-                                </button>
-                                <button onclick="deleteUser('${key}')" class="text-red-600 hover:text-red-400 transition">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    `;
+                        </tr>`;
                 });
-                totalUsersSpan.innerText = count;
             }
         });
 
-        // Auth & Logout logic remains the same...
+        onValue(ref(db, 'inquiries'), (snapshot) => {
+            const data = snapshot.val();
+            const inquiryBody = document.getElementById('inquiryTableBody');
+            inquiryBody.innerHTML = "";
+            if (data) {
+                document.getElementById('totalInquiries').innerText = Object.keys(data).length;
+                Object.keys(data).forEach(key => {
+                    const inq = data[key];
+                    inquiryBody.innerHTML += `
+                        <tr class="hover:bg-white/5 transition">
+                            <td class="p-4">
+                                <span class="font-bold">${inq.senderName || inq.fullName || 'Guest'}</span><br>
+                                <span class="text-[10px] text-gray-500">${inq.senderEmail || inq.email}</span>
+                            </td>
+                            <td class="p-4 italic text-xs">"${inq.message}"</td>
+                            <td class="p-4 text-[10px] text-gray-400">${inq.timestamp || ''}</td>
+                            <td class="p-4">
+                                <button onclick="deleteInquiry('${key}')" class="text-red-500 hover:text-white"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>`;
+                });
+            } else {
+                document.getElementById('totalInquiries').innerText = "0";
+            }
+        });
+
         onAuthStateChanged(auth, (user) => {
             if (!user) window.location.href = "login.html";
             else document.getElementById('adminEmail').innerText = user.email;
         });
 
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            signOut(auth).then(() => window.location.href = "index.html");
-        });
-
-        // Fetch Inquiries logic...
-        const inquiryRef = ref(db, 'inquiries');
-        onValue(inquiryRef, (snapshot) => {
-            const data = snapshot.val();
-            const inquiryBody = document.getElementById('inquiryTableBody');
-            const totalInqSpan = document.getElementById('totalInquiries');
-            inquiryBody.innerHTML = "";
-            if (data) {
-                let count = 0;
-                Object.keys(data).forEach(key => {
-                    const inq = data[key];
-                    count++;
-                    inquiryBody.innerHTML += `
-                        <tr class="hover:bg-white/5 transition text-gray-300">
-                            <td class="p-4">${inq.senderName} <br> <span class="text-xs text-gray-500">${inq.senderEmail}</span></td>
-                            <td class="p-4 italic text-xs">"${inq.message}"</td>
-                            <td class="p-4 text-xs">${inq.timestamp}</td>
-                        </tr>
-                    `;
-                });
-                totalInqSpan.innerText = count;
-            }
-        });
+        document.getElementById('logoutBtn').onclick = () => signOut(auth).then(() => window.location.href = "index.html");
     </script>
 </body>
 </html>

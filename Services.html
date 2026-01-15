@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - M2J FITNESS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(-5deg);
+            color: #f97316;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-sans">
+
+    <nav class="fixed w-full z-50 bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="text-2xl font-black tracking-tighter text-orange-500">M<sup>2</sup>J<span class="text-white ml-1">FITNESS</span></div>
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="index.html" class="hover:text-orange-500 transition">Home</a>
+                    <a href="aboutus.html" class="hover:text-orange-500 transition">AboutUs</a>
+                    <a href="contactus.html" class="hover:text-orange-500 transition">ContactUs</a>
+                    <a href="Services.html" class="hover:text-orange-500 transition">Services</a>
+                    <a href="login.html" class="bg-orange-500 px-5 py-2 rounded-full hover:bg-orange-600 transition">Join Now</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-black z-40 flex flex-col items-center justify-center space-y-8 text-2xl font-bold uppercase italic">
+        <button id="close-btn" class="absolute top-5 right-5 text-white">
+            <i class="fa-solid fa-xmark text-3xl"></i>
+        </button>
+        <a href="index.html" class="text-orange-500">Home</a>
+        <a href="aboutus.html" class="text-orange-500">About Us</a>
+        <a href="contactus.html" class="text-orange-500">Contact Us</a>
+        <a href="Services.html" class="text-orange-500">Services</a>
+        <a href="login.html" class="bg-orange-500 text-black px-8 py-3 rounded-full">Join Now</a>
+    </div>
+
+    <header class="pt-32 pb-16 px-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-black uppercase italic mb-4">Our <span class="text-orange-500">Expertise</span></h1>
+        <p class="text-gray-400 max-w-2xl mx-auto">We provide world-class training programs tailored to your fitness journey. From beginners to elite athletes.</p>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="service-card glass-effect p-8 rounded-2xl hover:border-orange-500/50 transition-all duration-300 group">
+                <div class="service-icon text-4xl text-gray-400 mb-6 transition-transform duration-300">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 uppercase italic">Strength Training</h3>
+                <p class="text-gray-400 mb-6">Build lean muscle and increase your power with our state-of-the-art free weights and machine circuits.</p>
+                <ul class="text-sm space-y-2 text-gray-500 mb-8">
+                    <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Olympic Lifting Platforms</li>
+                    <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Custom Workout Plans</li>
+                </ul>
+            </div>
+
+            <div class="service-card glass-effect p-8 rounded-2xl hover:border-orange-500/50 transition-all duration-300 group">
+                <div class="service-icon text-4xl text-gray-400 mb-6 transition-transform duration-300">
+                    <i class="fa-solid fa-person-running"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 uppercase italic">Cardio & HIIT</h3>
+                <p class="text-gray-400 mb-6">Burn fat and improve cardiovascular health with high-intensity interval training led by pros.</p>
+                <ul class="text-sm space-y-2 text-gray-500 mb-8">
+                    <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Heart Rate Monitoring</li>
+                    <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Advanced Treadmills</li>
+                </ul>
+            </div>
+
+            <div class="service-card glass-effect p-8 rounded-2xl hover:border-orange-500/50 transition-all duration-300 group">
+                <div class="service-icon text-4xl text-gray-400 mb-6 transition-transform duration-300">
+                    <i class="fa-solid fa-apple-whole"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 uppercase italic">Nutritional Coaching</h3>
+                <p class="text-gray-400 mb-6">Expert diet plans and supplement advice to fuel your body for maximum performance results.</p>
+                <ul class="text-sm space-y-2 text-gray-500 mb-8">
+                    <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Macro Tracking</li>
+                    <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Monthly Consultations</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="bg-zinc-900/50 py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-black text-center mb-12 uppercase italic">Choose Your <span class="text-orange-500">Plan</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="border border-white/10 p-8 rounded-xl bg-black hover:scale-105 transition-transform">
+                    <h4 class="font-bold text-xl mb-2">Starter</h4>
+                    <div class="text-4xl font-black mb-6">$29<span class="text-lg text-gray-500">/mo</span></div>
+                    <ul class="space-y-4 mb-8 text-gray-400">
+                        <li><i class="fa-solid fa-circle-check text-orange-500 mr-2"></i> Access to Gym Floor</li>
+                        <li><i class="fa-solid fa-circle-check text-orange-500 mr-2"></i> Locker Room Access</li>
+                        <li class="line-through opacity-30"><i class="fa-solid fa-circle-xmark mr-2"></i> Group Classes</li>
+                    </ul>
+                    <button class="w-full border border-white py-3 font-bold hover:bg-white hover:text-black transition">Select Plan</button>
+                </div>
+
+                <div class="border-2 border-orange-500 p-8 rounded-xl bg-zinc-900 relative scale-110 z-10">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-orange-500 text-black text-xs font-bold px-4 py-1 rounded-full uppercase">Most Popular</div>
+                    <h4 class="font-bold text-xl mb-2">Pro Athlete</h4>
+                    <div class="text-4xl font-black mb-6">$59<span class="text-lg text-gray-500">/mo</span></div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li><i class="fa-solid fa-circle-check text-orange-500 mr-2"></i> Unlimited Classes</li>
+                        <li><i class="fa-solid fa-circle-check text-orange-500 mr-2"></i> Personal Trainer (1x/mo)</li>
+                        <li><i class="fa-solid fa-circle-check text-orange-500 mr-2"></i> Sauna & Steam</li>
+                    </ul>
+                    <button class="w-full bg-orange-500 text-black py-3 font-bold hover:bg-orange-600 transition">Get Started</button>
+                </div>
+
+                <div class="border border-white/10 p-8 rounded-xl bg-black hover:scale-105 transition-transform">
+                    <h4 class="font-bold text-xl mb-2">Elite</h4>
+                    <div class="text-4xl font-black mb-6">$99<span class="text-lg text-gray-500">/mo</span></div>
+                    <ul class="space-y-4 mb-8 text-gray-400">
+                        <li><i class="fa-solid fa-circle-check text-orange-500 mr-2"></i> All Pro Features</li>
+                        <li><i class="fa-solid fa-circle-check text-orange-500 mr-2"></i> Weekly 1-on-1 Training</li>
+                        <li><i class="fa-solid fa-circle-check text-orange-500 mr-2"></i> Guest Passes</li>
+                    </ul>
+                    <button class="w-full border border-white py-3 font-bold hover:bg-white hover:text-black transition">Select Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 border-t border-white/10 text-center text-gray-500 text-sm">
+        <p>&copy; 2024 M2J FITNESS. No excuses, only results.</p>
+    </footer>
+
+    <script>
+        // Menu Logic (Matches Index)
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        const navLinks = document.querySelectorAll('nav a');
+        const currentURL = window.location.pathname;
+
+        navLinks.forEach(link => {
+        // Check if the link's href matches the current URL
+            if (link.getAttribute('href') === currentURL.split('/').pop()) {
+                link.classList.add('text-orange-500', 'border-orange-500');
+                link.classList.remove('text-white');
+            }
+        });
+    </script>
+</body>
+</html>

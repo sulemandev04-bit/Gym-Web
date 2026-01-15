@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: black; color: white; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 10px; }
+    </style>
+</head>
+<body>
+                    <section class="bg-zinc-900 rounded-2xl border border-white/5 overflow-hidden">
+                    <div class="p-6 border-b border-white/5 flex justify-between items-center">
+                        <h3 class="font-bold text-lg uppercase">USER MESSAGE</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-white/5 text-gray-500 text-xs uppercase">
+                                <tr>
+                                    <th class="p-4">Message</th>
+                                    <th class="p-4">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody" class="text-sm divide-y divide-white/5"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+        <script type="module">
+            import { auth, db } from './firebase-config.js';
+            import { ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+            onValue(ref(db, 'message'), (snapshot) => {
+                const data = snapshot.val();
+                const tableBody = document.getElementById('userTableBody');
+                tableBody.innerHTML = "";
+                if (data) {
+                    Object.keys(data).forEach(key => {
+                        const user = data[key];
+                        tableBody.innerHTML += `
+                            <tr class="hover:bg-white/5 transition">
+                                <td class="p-4">
+                                    <span class="font-bold text-orange-500">${user.message}</span><br>
+                                </td>
+                                <td class="p-4"><span class="text-xs uppercase font-bold text-gray-400">${user.timestamp}</span></td>
+                            </tr>`;
+                    });
+                }
+            });
+
+        </script>
+</body>
+</html>
